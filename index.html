@@ -81,5 +81,9 @@
 </div><div class="dialog-actions"><button type="button" class="secondary" id="deleteItem" hidden>Delete</button><button class="primary" type="submit">Save item</button></div></form></dialog>
 <dialog id="wishDialog"><form id="wishForm" method="dialog"><div class="dialog-head"><h2>Add wishlist item</h2><button type="button" class="close-btn" id="closeWish">×</button></div><label>Item name<input id="wishName" required placeholder="What are you considering?"></label><label>Estimated price (¥)<input id="wishPrice" type="number" min="0"></label><label>Link<input id="wishUrl" type="url" placeholder="https://…"></label><button class="primary full">Save wishlist item</button></form></dialog>
 <div id="toast" class="toast"></div>
+  <div id="cloud-status" style="font-size: 12px; display: flex; align-items: center; gap: 6px; padding: 6px 12px; color: #888;">
+  <span id="status-dot" style="width: 8px; height: 8px; border-radius: 50%; background: #f59e0b;"></span>
+  <span id="status-text">Checking cloud...</span>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js"></script>
 </body></html>
