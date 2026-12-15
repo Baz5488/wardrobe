@@ -31,3 +31,7 @@ create policy "Users upload own wardrobe photos" on storage.objects for insert t
 create policy "Users update own wardrobe photos" on storage.objects for update to authenticated using (bucket_id='wardrobe-photos' and (storage.foldername(name))[1]=auth.uid()::text);
 create policy "Public read wardrobe photos" on storage.objects for select to public using (bucket_id='wardrobe-photos');
 create policy "Users delete own wardrobe photos" on storage.objects for delete to authenticated using (bucket_id='wardrobe-photos' and (storage.foldername(name))[1]=auth.uid()::text);
+
+-- Let signed-in users reach the tables (Row Level Security above still limits them to their own rows).
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.wardrobe_items, public.wardrobe_outfits, public.wardrobe_plans, public.wardrobe_wishlist to authenticated;
