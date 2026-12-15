@@ -39,7 +39,32 @@ for(let x of db.outfits)if(!ib.has(x.id)){let row={id:x.id,name:x.name,occasion:
 for(let x of db.plans)if(!ic.has(x.id)){let row={id:x.id,date:x.date,outfit_id:x.outfit_id||x.outfitId,user_id:user.id};up.push(supabaseClient.from('wardrobe_plans').upsert(row));c.data.push(row)}
 for(let x of db.wishlist)if(!id_.has(x.id)){let row={id:x.id,name:x.name,price:x.price,url:x.url,user_id:user.id};up.push(supabaseClient.from('wardrobe_wishlist').upsert(row));d.data.push(row)}
 for(let r of await Promise.all(up))if(r.error)throw r.error;db.items=a.data.map(x=>({...x,category:x.category,price:x.price||0,wears:x.wears||0}));db.outfits=b.data.map(x=>({...x,itemIds:x.item_ids||[]}));db.plans=c.data.map(x=>({...x,outfitId:x.outfit_id}));db.wishlist=d.data;saveLocal();setSync(true,'Cloud connected','Synced to your account');render()}
-async function connect(){let url=$('supabaseUrl').value.trim(),key=$('supabaseKey').value.trim();if(!url||!key){toast('Enter your Supabase URL and anon key.');return}if(!window.supabase){toast('Could not load the Supabase library.\nCheck your connection.');return}localStorage.setItem('wardrobe_supabase_url',url);localStorage.setItem('wardrobe_supabase_key',key);supabaseClient=window.supabase.createClient(url,key);let {data,error}=await supabaseClient.auth.getSession();if(error){$('cloudMessage').textContent=error.message;return}if(data.session){user=data.session.user;try{await syncAll()}catch(e){toast('Cloud sync error: '+e.message)}}else{let email=prompt('Enter your email to sign in or create an account:');if(!email)return;let password=prompt('Enter your password (at least 6 characters):');if(!password)return;let result=await supabaseClient.auth.signInWithPassword({email,password});if(result.error){let create=confirm('Sign-in failed.\nCreate a new account with this email and password?');if(create){result=await supabaseClient.auth.signUp({email,password});if(result.error){$('cloudMessage').textContent=result.error.message;return}toast('Account created. Check your email if confirmation is enabled, then sign in.');return}else{$('cloudMessage').textContent=result.error.message;return}}user=result.data.user;await syncAll()}$('cloudMessage').textContent='Cloud account connected.';setSync(true,'Cloud connected',user.email||'Signed in')}
+async function connect(){const msg=t=>{$('cloudMessage').textContent=t;toast(t)};
+ try{
+ let url=$('supabaseUrl').value.trim().replace(/\/(rest|auth)\/v1\/?$/,'').replace(/\/+$/,''),key=$('supabaseKey').value.trim();$('supabaseUrl').value=url;
+ if(!url||!key){msg('Enter your Supabase URL and anon key.');return}
+ if(!window.supabase){msg('Could not load the Supabase library. Check your connection and reload.');return}
+ msg('Connecting…');
+ localStorage.setItem('wardrobe_supabase_url',url);localStorage.setItem('wardrobe_supabase_key',key);
+ supabaseClient=window.supabase.createClient(url,key);
+ let {data,error}=await supabaseClient.auth.getSession();if(error){msg('Session error: '+error.message);return}
+ if(data.session){user=data.session.user}else{
+  let email=prompt('Enter your email to sign in or create an account:');if(!email){msg('Sign-in cancelled.');return}
+  let password=prompt('Enter your password (at least 6 characters):');if(!password){msg('Sign-in cancelled.');return}
+  let result=await supabaseClient.auth.signInWithPassword({email,password});
+  if(result.error){
+   if(!confirm('Sign-in failed: '+result.error.message+'\n\nCreate a new account with this email and password?')){msg('Sign-in failed: '+result.error.message);return}
+   result=await supabaseClient.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});
+   if(result.error){msg('Sign-up failed: '+result.error.message);return}
+   if(!result.data.session){msg('Account created. Confirm it from the email Supabase sent, then press Connect again.');return}
+  }
+  user=result.data.user;
+ }
+ msg('Signed in. Syncing…');
+ try{await syncAll()}catch(e){let m=e.message||String(e);if(/relation|schema cache|does not exist|PGRST205/i.test(m))m+=' (Run schema.sql in the Supabase SQL Editor.)';setSync(false,'Sync issue',m);msg('Cloud sync error: '+m);return}
+ msg('Cloud account connected.');setSync(true,'Cloud connected',user.email||'Signed in')
+ }catch(e){msg('Connect error: '+(e.message||e))}
+}
 function initCloud(){let u=localStorage.getItem('wardrobe_supabase_url'),k=localStorage.getItem('wardrobe_supabase_key');if(u&&k){$('supabaseUrl').value=u;$('supabaseKey').value=k;if(window.supabase){supabaseClient=window.supabase.createClient(u,k);supabaseClient.auth.getSession().then(async({data})=>{if(data.session){user=data.session.user;try{await syncAll()}catch(e){setSync(false,'Sync issue',e.message)}}})}}}
 document.addEventListener('click',async e=>{
  let p=e.target.closest('[data-page]');if(p){page(p.dataset.page);return}
