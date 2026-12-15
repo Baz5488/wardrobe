@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171717"><link rel="manifest" href="manifest.json">
+<title>Wardrobe — Personal Closet</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><span class="brand-mark">W</span><div><b>WARDROBE</b><small>PERSONAL CLOSET</small></div></div>
+  <nav id="nav">
+    <button class="nav-item active" data-page="dashboard"><span>⌂</span> Overview</button>
+    <button class="nav-item" data-page="closet"><span>▦</span> My closet</button>
+    <button class="nav-item" data-page="outfits"><span>◇</span> Outfit studio</button>
+    <button class="nav-item" data-page="planner"><span>▣</span> Outfit planner</button>
+    <button class="nav-item" data-page="analytics"><span>⌁</span> Analytics</button>
+    <button class="nav-item" data-page="wishlist"><span>♡</span> Wishlist</button>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="sync-card"><span class="dot" id="syncDot"></span><div><b id="syncLabel">Local mode</b><small id="syncDetail">Connect cloud in Settings</small></div></div>
+    <button class="nav-item" data-page="settings"><span>⚙</span> Settings</button>
+  </div>
+</aside>
+<main class="main">
+<header class="topbar"><button class="mobile-menu" id="menuBtn">☰</button><div><div class="eyebrow" id="todayLabel"></div><h1 id="pageTitle">Good morning.</h1></div><div class="top-actions"><button class="icon-btn" id="quickAdd" title="Add clothing">＋</button><div class="avatar">W</div></div></header>
+<section id="page-dashboard" class="page active">
+  <div class="welcome-row"><div><div class="eyebrow">YOUR STYLE, AT A GLANCE</div><h2>A wardrobe that works for you.</h2><p class="muted">Keep track of what you own, build outfits and make every piece count.</p></div><button class="primary" data-action="add">＋ Add an item</button></div>
+  <div class="stats-grid">
+    <article class="stat-card"><span>Total pieces</span><strong id="statItems">0</strong><small>In your closet</small></article>
+    <article class="stat-card"><span>Saved outfits</span><strong id="statOutfits">0</strong><small>Ready to wear</small></article>
+    <article class="stat-card"><span>Wishlist</span><strong id="statWish">0</strong><small>Items to consider</small></article>
+    <article class="stat-card"><span>Wardrobe value</span><strong id="statValue">¥0</strong><small>Recorded purchase cost</small></article>
+  </div>
+  <div class="section-heading"><div><div class="eyebrow">YOUR COLLECTION</div><h3>Recently added</h3></div><button class="text-btn" data-page="closet">View all →</button></div>
+  <div id="recentGrid" class="item-grid empty-grid"><div class="empty-state"><div class="empty-icon">▧</div><b>Your closet starts here</b><p>Add a few pieces to build your digital wardrobe.</p><button class="primary" data-action="add">Add your first item</button></div></div>
+  <div class="section-heading"><div><div class="eyebrow">GET INSPIRED</div><h3>Build a look</h3></div><button class="text-btn" data-page="outfits">Open outfit studio →</button></div>
+  <div class="inspiration"><div><span class="pill">OUTFIT STUDIO</span><h3>Make more of what you own.</h3><p>Combine your favorite pieces and save outfits for later.</p><button class="light-btn" data-page="outfits">Create an outfit ↗</button></div><div class="inspo-art"><span>01</span><span>02</span><span>03</span></div></div>
+</section>
+<section id="page-closet" class="page">
+ <div class="page-intro"><div><div class="eyebrow">THE COLLECTION</div><h2>My closet</h2><p class="muted">Every piece, in one place.</p></div><button class="primary" data-action="add">＋ Add clothing</button></div>
+ <div class="toolbar"><input id="closetSearch" placeholder="Search your closet…" type="search"><select id="categoryFilter"><option value="">All categories</option><option>Tops</option><option>Bottoms</option><option>Outerwear</option><option>Shoes</option><option>Bags</option><option>Accessories</option></select><select id="seasonFilter"><option value="">All seasons</option><option>Spring</option><option>Summer</option><option>Autumn</option><option>Winter</option><option>All season</option></select></div>
+ <div id="closetGrid" class="item-grid"></div>
+</section>
+<section id="page-outfits" class="page">
+ <div class="page-intro"><div><div class="eyebrow">STYLE PLAYGROUND</div><h2>Outfit studio</h2><p class="muted">Put pieces together and save combinations you love.</p></div><button class="primary" id="newOutfit">＋ New outfit</button></div>
+ <div class="studio-layout"><div class="studio-builder"><h3>Outfit builder</h3><p class="muted small">Choose pieces from your closet for each slot.</p><div id="outfitSlots" class="outfit-slots"></div><label>Outfit name<input id="outfitName" placeholder="e.g. Smart casual Friday"></label><label>Occasion<select id="outfitOccasion"><option>Everyday</option><option>Office</option><option>Weekend</option><option>Smart casual</option><option>Formal</option><option>Travel</option></select></label><button class="primary full" id="saveOutfit">Save outfit</button></div><div><div class="section-heading compact"><h3>Saved outfits</h3></div><div id="outfitList" class="saved-outfits"></div></div></div>
+</section>
+<section id="page-planner" class="page">
+ <div class="page-intro"><div><div class="eyebrow">PLAN AHEAD</div><h2>Outfit planner</h2><p class="muted">Assign a saved look to a day.</p></div></div>
+ <div class="planner-card"><label>Choose a date<input type="date" id="planDate"></label><label>Choose an outfit<select id="planOutfit"></select></label><button class="primary" id="addPlan">Add to calendar</button></div><div id="plannerList" class="planner-list"></div>
+</section>
+<section id="page-analytics" class="page">
+ <div class="page-intro"><div><div class="eyebrow">KNOW YOUR CLOSET</div><h2>Wardrobe insights</h2><p class="muted">A clearer picture of what you own and wear.</p></div></div>
+ <div class="stats-grid"><article class="stat-card"><span>Total pieces</span><strong id="aItems">0</strong></article><article class="stat-card"><span>Average cost / item</span><strong id="aAvg">¥0</strong></article><article class="stat-card"><span>Recorded value</span><strong id="aValue">¥0</strong></article><article class="stat-card"><span>Categories used</span><strong id="aCats">0</strong></article></div>
+ <div class="analytics-layout"><div class="panel"><h3>By category</h3><div id="categoryBars"></div></div><div class="panel"><h3>Wardrobe notes</h3><p class="muted">Add purchase prices and wear counts to make your wardrobe insights more useful. Cost per wear = purchase price ÷ wears.</p></div></div>
+</section>
+<section id="page-wishlist" class="page">
+ <div class="page-intro"><div><div class="eyebrow">THOUGHTFUL SHOPPING</div><h2>Wishlist</h2><p class="muted">Keep future purchases in one place.</p></div><button class="primary" id="addWish">＋ Add to wishlist</button></div>
+ <div id="wishList" class="wish-grid"></div>
+</section>
+<section id="page-settings" class="page">
+ <div class="page-intro"><div><div class="eyebrow">PREFERENCES & SYNC</div><h2>Settings</h2><p class="muted">Connect your account to sync across devices.</p></div></div>
+ <div class="settings-layout"><div class="panel"><h3>Cloud connection</h3><p class="muted small">Enter your Supabase project URL and anon key. These are public client credentials; protect your data with the included Row Level Security policies.</p><label>Supabase project URL<input id="supabaseUrl" placeholder="https://your-project.supabase.co"></label><label>Supabase anon key<textarea id="supabaseKey" rows="3" placeholder="Paste your anon/public key"></textarea></label><button class="primary" id="connectCloud">Connect & sign in</button><button class="secondary" id="disconnectCloud">Disconnect</button><p id="cloudMessage" class="small muted"></p></div><div class="panel"><h3>Data & backup</h3><p class="muted small">Export your wardrobe data as a JSON backup, or import a previous backup.</p><button class="secondary full" id="exportData">Export backup</button><label class="file-label">Import backup<input type="file" id="importData" accept="application/json"></label><hr><button class="danger full" id="clearData">Clear local data</button></div></div>
+ <div class="panel setup-panel"><h3>Cloud setup checklist</h3><ol><li>Create a free project at Supabase.</li><li>Run <code>schema.sql</code> in the SQL Editor.</li><li>Create a Storage bucket named <code>wardrobe-photos</code> and apply the storage policies in the SQL file.</li><li>Paste the Project URL and anon key above, then sign in or create an account.</li></ol></div>
+</section>
+</main>
+</div>
+<dialog id="itemDialog"><form id="itemForm" method="dialog"><div class="dialog-head"><div><div class="eyebrow">YOUR COLLECTION</div><h2 id="itemDialogTitle">Add a piece</h2></div><button type="button" class="close-btn" id="closeItem">×</button></div>
+<input type="hidden" id="itemId"><div class="form-grid">
+<label class="span2">Item name *<input id="itemName" required placeholder="e.g. Black M-65 jacket"></label>
+<label>Category<select id="itemCategory"><option>Tops</option><option>Bottoms</option><option>Outerwear</option><option>Shoes</option><option>Bags</option><option>Accessories</option></select></label>
+<label>Color<input id="itemColor" placeholder="Black"></label>
+<label>Brand<input id="itemBrand" placeholder="Brand"></label><label>Size<input id="itemSize" placeholder="M / 42 / L"></label>
+<label>Season<select id="itemSeason"><option>All season</option><option>Spring</option><option>Summer</option><option>Autumn</option><option>Winter</option></select></label>
+<label>Purchase price (¥)<input id="itemPrice" type="number" min="0" placeholder="0"></label>
+<label>Wears<input id="itemWears" type="number" min="0" value="0"></label>
+<label class="span2">Photo<input id="itemPhoto" type="file" accept="image/*"></label>
+<label class="span2">Notes<textarea id="itemNotes" rows="2" placeholder="Fit, material, styling notes…"></textarea></label>
+</div><div class="dialog-actions"><button type="button" class="secondary" id="deleteItem" hidden>Delete</button><button class="primary" type="submit">Save item</button></div></form></dialog>
+<dialog id="wishDialog"><form id="wishForm" method="dialog"><div class="dialog-head"><h2>Add wishlist item</h2><button type="button" class="close-btn" id="closeWish">×</button></div><label>Item name<input id="wishName" required placeholder="What are you considering?"></label><label>Estimated price (¥)<input id="wishPrice" type="number" min="0"></label><label>Link<input id="wishUrl" type="url" placeholder="https://…"></label><button class="primary full">Save wishlist item</button></form></dialog>
+<div id="toast" class="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js"></script>
+</body></html>
